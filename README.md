@@ -28,9 +28,12 @@ mvn spring-boot:run
 ```
 
 ```
->> outil appelé : chercherFacture(F-2026-001)
-Le montant de la facture F-2026-001 est de 1 250,00 € TTC. Elle est au client Dupont SARL et son statut est « impayée ».
+>> outil appelé : marquerPayee(F-2026-001)
+Marquer F-2026-001 (1250.00 EUR) comme payée ? (o/N) n
+La facture F-2026-001 n'a pas été marquée comme payée : l'application indique que l'action a été refusée lors de la confirmation, donc rien n'a été modifié.
 ```
+
+`marquerPayee` modifie les données : le code exige une confirmation, quoi que demande le modèle.
 
 ## Tests
 

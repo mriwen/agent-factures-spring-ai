@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 
+import java.util.Scanner;
+
 
 @SpringBootApplication
 public class AgentFacturesApplication {
@@ -15,10 +17,20 @@ public class AgentFacturesApplication {
 	@Bean
 	CommandLineRunner question(ChatClient.Builder builder, FactureOutils outils) {
 		return args -> System.out.println(builder.build()
-				.prompt("Quel est le montant de la facture F-2026-001 ?")
+				.prompt("Marque la facture F-2026-001 comme payée.")
 				.tools(outils)
 				.call()
 				.content());
+	}
+
+	@Bean
+	Confirmation confirmationConsole() {
+		var clavier = new Scanner(System.in);
+		return question -> {
+			System.out.print(question + " (o/N) ");
+			System.out.flush();
+			return clavier.hasNextLine() && clavier.nextLine().trim().equalsIgnoreCase("o");
+		};
 	}
 
 	public static void main(String[] args) {
