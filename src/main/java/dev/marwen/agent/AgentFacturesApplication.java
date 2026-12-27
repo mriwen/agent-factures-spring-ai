@@ -9,11 +9,14 @@ import org.springframework.context.annotation.Profile;
 
 import java.util.Scanner;
 
+import org.springframework.ai.tool.ToolCallbackProvider;
+import org.springframework.ai.tool.method.MethodToolCallbackProvider;
+
 
 @SpringBootApplication
 public class AgentFacturesApplication {
 
-	@Profile("!test")
+	@Profile("!test & !mcp")
 	@Bean
 	CommandLineRunner question(ChatClient.Builder builder, FactureOutils outils) {
 		return args -> System.out.println(builder.build()
@@ -31,6 +34,11 @@ public class AgentFacturesApplication {
 			System.out.flush();
 			return clavier.hasNextLine() && clavier.nextLine().trim().equalsIgnoreCase("o");
 		};
+	}
+
+	@Bean
+	ToolCallbackProvider outilsMcp(FactureOutils outils) {
+		return MethodToolCallbackProvider.builder().toolObjects(outils).build();
 	}
 
 	public static void main(String[] args) {
