@@ -34,6 +34,15 @@ La facture F-2026-001 n'a pas été marquée comme payée : l'application indiqu
 ```
 
 `marquerPayee` modifie les données : le code exige une confirmation, quoi que demande le modèle.
+## Serveur MCP
+
+Les mêmes outils sont exposés en MCP, pour Claude Code ou un autre client :
+
+```
+mvn spring-boot:run "-Dspring-boot.run.profiles=mcp"
+```
+
+Le fichier `.mcp.json` pointe sur `http://127.0.0.1:8077/mcp`. La confirmation `(o/N)` reste demandée par le serveur.
 
 ## Tests
 
